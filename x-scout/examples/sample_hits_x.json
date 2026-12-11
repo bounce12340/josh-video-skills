@@ -1,0 +1,41 @@
+[
+ {
+  "id": "1850000000000000101",
+  "author": "ai_reporter",
+  "url": "https://x.com/ai_reporter/status/1850000000000000101",
+  "created_at": "2026-12-10T01:00:00.000Z",
+  "metrics": {
+   "like_count": 420,
+   "retweet_count": 61
+  },
+  "text": "TFDA AI clinical trial guidance draft is out, comments until January https://t.co/abc123",
+  "topic_type": "pharma_regulatory",
+  "links": [
+   "https://www.fda.gov.tw/news/123?utm_source=x"
+  ]
+ },
+ {
+  "id": "1850000000000000102",
+  "author": "devtools",
+  "url": "https://x.com/devtools/status/1850000000000000102",
+  "created_at": "2026-12-10T03:00:00.000Z",
+  "metrics": {
+   "like_count": 88
+  },
+  "text": "Built with Claude Code: an open source clip cutter, demo on github.com/amy/clip",
+  "topic_type": "tool_demo",
+  "links": []
+ },
+ {
+  "id": "1850000000000000103",
+  "author": "money_news",
+  "url": "https://x.com/money_news/status/1850000000000000103",
+  "created_at": "2026-12-10T05:00:00.000Z",
+  "metrics": {
+   "like_count": 1200
+  },
+  "text": "Anthropic revenue run rate reportedly passes $5 billion",
+  "topic_type": "numbers_news",
+  "links": []
+ }
+]

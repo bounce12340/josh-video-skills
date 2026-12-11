@@ -38,7 +38,7 @@ Same table as [x-scout](../x-scout/SKILL.md#topic-type--suggestion). Classificat
 
 **Best fit:** spotting Traditional Chinese topics (Taiwan AI, TFDA, solo-business) that surface on Threads before X. **Not for:** posting or any engagement, reading private data, or verifying facts (Fact Editor).
 
-- **情報偵察員 (Scout)**: runs it with x-scout on the same schedule, merges both hit lists, and proposes topics with skill, style, and reason.
+- **情報偵察員 (Scout)**: runs it with x-scout on the same schedule, merges both hit lists with `../x-scout/scripts/merge_hits.py` (see [x-scout](../x-scout/SKILL.md#merge-with-threads-scout)), and proposes topics with skill, style, and reason.
 - **Grok Boss**: receives proposals and confirms the skill via the router.
 - **Coding agent (Claude Code / Cursor)**: input: topics.json + `THREADS_ACCESS_TOKEN` env var (or `--input` file); output: printed suggestions and an optional hits.json.
 

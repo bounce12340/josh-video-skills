@@ -54,7 +54,7 @@ def check_query(query):
 def search(query, max_results, token, sort="relevancy"):
     q = urllib.parse.urlencode({"query": query, "max_results": max(10, min(100, max_results)),
                                 "sort_order": sort,
-                                "tweet.fields": "created_at,public_metrics,author_id,lang",
+                                "tweet.fields": "created_at,public_metrics,author_id,lang,entities",
                                 "expansions": "author_id", "user.fields": "username"})
     req = urllib.request.Request(f"{API}?{q}", headers={"Authorization": f"Bearer {token}"}, method="GET")
     try:
@@ -99,6 +99,9 @@ def main():
                                  if users.get(tw.get("author_id")) else f"https://x.com/i/web/status/{tw['id']}"),
                          "created_at": tw.get("created_at"), "metrics": tw.get("public_metrics", {}),
                          "text": tw.get("text", ""), "topic_type": typ,
+                         # X shortens links in the text to t.co; keep the real targets for merge_hits.py
+                         "links": [u.get("expanded_url") or u.get("url") for u in
+                                   tw.get("entities", {}).get("urls", []) if u.get("expanded_url") or u.get("url")],
                          "suggested_skill": skill, "suggested_style": style, "reason": reason})
     for h in hits:
         print(f"[{h['topic_type']}] {h['suggested_skill']} | {h['suggested_style']} | {h['reason']}\n    {h['url']}  {h['text'][:100]!r}")
