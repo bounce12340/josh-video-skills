@@ -16,17 +16,19 @@ Stop before starting if any required item is missing, and report what is missing
 | screen-record | Public http(s) URL, spec.json | `node_modules/` installed (`npm install`), Chromium for Playwright |
 | openmontage-house | Source media (and confirmed right to use it) or topic, house rules | `source OpenMontage/om-env.sh`, registry support envelope; no paid keys (none set) |
 | x-scout | topics.json | `X_BEARER_TOKEN` env var (or `--input` file) |
+| x-scout/scripts/merge_hits.py | hits.json from x-scout and threads-scout | Offline; review every merged story before proposing |
 | threads-scout | topics.json (plain keywords), x-scout installed at the same level | `THREADS_ACCESS_TOKEN` env var with `threads_keyword_search` approved (or `--input` file) |
 | analytics/style_compare.py | Metrics CSV (X export or meta_insights.py output), `analytics/style_tags.csv` rows with `platform` | Column names (`--id-col`, `--metrics`); `--platform` when tags mix platforms |
 | analytics/meta_insights.py | Platform, date range | `IG_ACCESS_TOKEN` + `IG_USER_ID`, or `THREADS_ACCESS_TOKEN` (insights scopes) as env vars |
 | analytics/queue_to_tags.py | `publish-queue.md` with the draft folder, posting date, and live post URL per platform | meta_insights.py CSVs for IG / Threads (media ids); dry run before `--apply` |
+| script_timing.py (router) | script.txt (and an earlier timing.json in the same voice, if one exists) | Offline; no ERROR before the voiceover |
 | copy_lint.py (router) | The draft folder with ig_caption.txt, threads.txt, x_post.txt | Python 3 only; no ERROR before handoff |
 
 All skills: the source must be traceable (URL + author + date in facts.md / credits), and secrets come from environment variables only.
 
 ## 2. Human gates (stop and ask Josh)
 
-- **Before recording the full voiceover**: Josh reviews the script (and storyboard) first. Recording 1 to 2 lines as a test is allowed.
+- **Before recording the full voiceover**: Josh reviews the script (and storyboard) first, together with the output of `josh-video-router/scripts/script_timing.py script.txt` (estimated length per line, hook length, total, characters sent to TTS). Recording 1 to 2 lines as a test is allowed.
 - **Before spending credits** beyond what was approved (re-recording, extra generations, paid generation of any kind).
 - **Before any post** on any platform. Agents only draft; Grok Boss posts after Josh approves.
 - **When footage or voice licensing is unclear** (e.g. Mixkit Restricted, Archive.org items without a license, unofficial interview uploads).

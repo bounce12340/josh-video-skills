@@ -1,0 +1,29 @@
+[
+ {
+  "id": "t11",
+  "author": "rx_watch",
+  "url": "https://www.threads.com/@rx_watch/post/BBB1",
+  "created_at": "2026-12-10T02:00:00+0000",
+  "media_type": "TEXT_POST",
+  "text": "食藥署發布 AI 輔助臨床試驗指引草案 www.fda.gov.tw/news/123",
+  "topic_type": "pharma_regulatory"
+ },
+ {
+  "id": "t12",
+  "author": "rx_daily",
+  "url": "https://www.threads.com/@rx_daily/post/BBB2",
+  "created_at": "2026-12-10T04:00:00+0000",
+  "media_type": "TEXT_POST",
+  "text": "食藥署發布 AI 輔助臨床試驗指引草案，藥廠要注意",
+  "topic_type": "pharma_regulatory"
+ },
+ {
+  "id": "t13",
+  "author": "solo_lin",
+  "url": "https://www.threads.com/@solo_lin/post/BBB3",
+  "created_at": "2026-12-10T06:00:00+0000",
+  "media_type": "TEXT_POST",
+  "text": "一人公司第一年：我怎麼用 AI 接案",
+  "topic_type": "one_person_company"
+ }
+]

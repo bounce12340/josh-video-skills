@@ -37,7 +37,7 @@ D=<YOUR_WORKSPACE>/media-team/03-drafts/<題目>-reel ; mkdir -p $D/work ; cd $D
 ```
 
 ### 1. Write script.txt (one line = one shot)
-One voiceover sentence per line; the `[1] 文字` format is allowed. Each line works best with 1 to 3 clauses, about 5 to 9 seconds.
+One voiceover sentence per line; the `[1] 文字` format is allowed. Each line works best with 1 to 3 clauses, about 5 to 9 seconds. Check it with `python3 <SKILLS_DIR>/josh-video-router/scripts/script_timing.py script.txt` before the voiceover; after a video is built, its `timing.json` can calibrate the next estimate (`--calibrate`).
 
 ### 2. Voiceover (ElevenLabs via MCP; scripts cannot call MCP directly)
 1. Pick the voice by language: Chinese uses **「<YOUR_VOICE_NAME>」**, voice_id `<YOUR_ELEVENLABS_VOICE_ID>`; English uses **Josh - Calm, Warm Taiwanese narrator**, voice_id `xBHPgy3hJ2fclZQIoDnv` (Josh's own voice, approved). Check the name with `user-Elevenlabs`'s `creative_list_voices` before sending; don't swap ids from memory.

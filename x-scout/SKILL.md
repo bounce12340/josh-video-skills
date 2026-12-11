@@ -22,6 +22,16 @@ python3 scripts/x_scout.py --config examples/topics.json --input examples/sample
 - `examples/topics.json`: `queries` (X search query syntax) and `classify` (keyword lists per topic type). Edit both to match the current watch list.
 - Output per hit: post URL, time, public metrics, text, `topic_type`, `suggested_skill`, `suggested_style`, `reason`.
 - `--sort relevancy` (default) returns popular posts first; `--sort recency` returns the newest first.
+- Each hit also keeps `links`, the expanded targets of any links in the post (X shortens them to t.co in the text).
+
+## Merge with threads-scout
+```bash
+python3 scripts/merge_hits.py hits.json ../threads-scout/threads_hits.json --out topics.json --md topics.md
+python3 scripts/merge_hits.py examples/sample_hits_x.json ../threads-scout/examples/sample_hits_threads.json   # offline test
+```
+- One entry per story: posts on the same story are merged when they are the same URL, link to the same page (tracking parameters ignored), or their texts overlap (character-bigram Jaccard >= `--similarity`, default 0.45).
+- Stories seen on both platforms come first, then by number of posts, then newest. `topics.md` is a ready list for the proposal.
+- An English X post and a Chinese Threads post about the same news stay separate unless they share a link. The sample files are fictional.
 - Requests `expansions=author_id&user.fields=username`, so each hit has `author` and a `https://x.com/<handle>/status/<id>` URL (falls back to `/i/web/status/<id>` if the author is missing).
 - On an HTTP error the script exits with the status code and X's error body (the token is never printed).
 - Old web-search operators such as `min_faves:`, `min_retweets:`, `since:`, `until:` are not supported by v2 recent search; the script rejects them before calling the API. Filter by `metrics` after the search instead.
@@ -44,7 +54,7 @@ Classification is keyword-based and will misfire; the Scout reviews each hit bef
 
 **Best fit:** finding fresh topics on X for every topic type Josh covers. **Not for:** engagement of any kind (posting, liking, following, replying), or verifying facts (that is the Fact Editor's job).
 
-- **情報偵察員 (Scout)**: runs it on the watch list, reviews hits, and proposes topics with skill, style, and reason.
+- **情報偵察員 (Scout)**: runs it on the watch list (with threads-scout once that is approved), merges the hits with `merge_hits.py`, reviews each story, and proposes topics with skill, style, and reason.
 - **Grok Boss**: receives proposals and confirms the skill via the router.
 - **數據復盤師 (Analytics)**: can reuse the suggested style as the initial tag in `analytics/style_tags.csv`.
 - **Coding agent (Claude Code / Cursor)**: input: topics.json + `X_BEARER_TOKEN` env var (or `--input` file); output: printed suggestions and an optional hits.json.

@@ -197,5 +197,57 @@ class CopyLint(Base):
         self.assertIn("length 520 / 500", p.stdout)
 
 
+class ScriptTiming(Base):
+    def test_example_script_flags_hook_and_long_line(self):
+        p = run("josh-video-router/scripts/script_timing.py", "stock-footage-reel/examples/satya_test.script.txt",
+                "--json", self.tmp / "t.json")
+        self.assertIn("hook (first clause)", p.stdout)
+        data = json.loads((self.tmp / "t.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(data["lines"]), 4)
+        self.assertTrue(any("long >" in f for f in data["lines"][2]["flags"]))
+        self.assertGreater(data["total"], 20)
+
+    def test_over_three_minutes_is_an_error(self):
+        f = self.tmp / "script.txt"
+        f.write_text("\n".join(f"[{i}] " + "這是一句用來測試總長度會不會超過三分鐘的配音稿內容。" for i in range(1, 40)),
+                     encoding="utf-8")
+        p = run("josh-video-router/scripts/script_timing.py", f, ok=False)
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("house rule: under 3 minutes", p.stdout)
+
+    def test_calibration_scales_estimates(self):
+        timing = self.tmp / "timing.json"
+        line = "控制要放在模型外面，不能讓模型自己管自己。"
+        timing.write_text(json.dumps({"lines": [{"text": line, "speech_start": 0.0, "speech_end": 10.0}]}),
+                          encoding="utf-8")
+        script = self.tmp / "script.txt"
+        script.write_text(line + "\n", encoding="utf-8")
+        run("josh-video-router/scripts/script_timing.py", script, "--calibrate", timing, "--json", self.tmp / "o.json")
+        data = json.loads((self.tmp / "o.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["lines"][0]["sec"], 10.0)          # the calibrated line reproduces its real length
+        self.assertIn("calibrated", data["note"])
+
+
+class MergeHits(Base):
+    def test_cross_platform_merge_by_link_and_text(self):
+        out = self.tmp / "topics.json"
+        run("x-scout/scripts/merge_hits.py", "x-scout/examples/sample_hits_x.json",
+            "threads-scout/examples/sample_hits_threads.json", "--out", out, "--md", self.tmp / "t.md")
+        topics = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(len(topics), 4)                         # 6 hits, 3 of them one story
+        first = topics[0]
+        self.assertEqual(first["platforms"], ["threads", "x"])   # cross-platform story sorts first
+        self.assertEqual(first["posts"], 3)
+        self.assertEqual(first["topic_type"], "pharma_regulatory")
+        self.assertIn("fda.gov.tw/news/123", first["links"])     # utm_ stripped, t.co replaced by expanded link
+        self.assertIn("## 1.", (self.tmp / "t.md").read_text(encoding="utf-8"))
+
+    def test_x_scout_keeps_expanded_links(self):
+        out = self.tmp / "hits.json"
+        run("x-scout/scripts/x_scout.py", "--config", "x-scout/examples/topics.json",
+            "--input", "x-scout/examples/sample_search.json", "--out", out)
+        self.assertTrue(all("links" in h for h in json.loads(out.read_text(encoding="utf-8"))))
+
+
 if __name__ == "__main__":
     unittest.main()

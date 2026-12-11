@@ -28,7 +28,7 @@ josh-video-skills/
 │   └── fetch_fonts.py       # downloads the Noto fonts into covers/fonts/ (not committed)
 ├── josh-video-router/       # Main entry point (router)
 │   ├── SKILL.md
-│   └── scripts/             # check_skill.sh, copy_lint.py (IG / Threads / X copy vs house rules and limits)
+│   └── scripts/             # check_skill.sh, script_timing.py (script length before voiceover), copy_lint.py (IG / Threads / X copy)
 ├── interview-reel/          # Celebrity interview / talk clip Reels (commentary intercut with original audio)
 │   ├── SKILL.md
 │   ├── examples/
@@ -52,7 +52,7 @@ josh-video-skills/
 │   └── scripts/om_clips.py
 ├── x-scout/                 # Read-only X topic watcher: classify hits, suggest skill + style
 │   ├── SKILL.md
-│   ├── scripts/x_scout.py
+│   ├── scripts/x_scout.py   # + merge_hits.py (x-scout + threads-scout hits → one story list)
 │   └── examples/
 ├── threads-scout/           # Read-only Threads topic watcher (official keyword search), same topic table as x-scout
 │   ├── SKILL.md
@@ -202,6 +202,7 @@ Files written for this repo are released under the [MIT License](LICENSE), Copyr
 - **lemo-opuscar 新風格**：`lemo-opuscar-house/` 整理了 LemoLab 的 lemo-opuscar 在 2026 年 10 月新增的「剪輯與紀實」（2026-10-22，8 種）和「實證影像」（2026-10-16，8 種）風格，以及「做成自己的風格」（MY-STYLES.md）。適合 AI 新聞用 Caption News、每週整理用 Broadcast News Package、事件重建用 Visual Investigation。上游預設 1920×1080，一律加 `--size 1080x1920` 並重新排版；配音改用 Josh 的 ElevenLabs 聲音，不用 Kokoro。程式碼是 MIT、示範影片是 CC BY 4.0，要標註 LemoLab；有三段示範配音不在授權內，不准拿來用。本 repo 沒有複製上游檔案，只放連結和摘要。
 - **圖解影片**：主題是在解釋一個機制（agent 怎麼運作、工作流程、系統架構、流程說明）時，用 `diagram-design/`。它是第三方 skill [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)（MIT，Copyright (c) 2025 Cathryn Lavery）的本家規則轉接層：本 repo 一個檔案都沒有複製過來，只寫「什麼題目適合畫圖、要跟它要什麼（繁中要指定 Noto Sans TC，上游字體沒有中文字）、怎麼把 HTML/SVG 輸出成 1080x1920 影片幀、字幕安全區在哪」。上游 skill 的名字也叫 diagram-design，裝的時候要分開放，不要蓋在本 repo 這個資料夾上。
 - **Instagram／Threads**：`threads-scout/` 用 Threads 官方關鍵字搜尋找題材（唯讀，跟 x-scout 共用分類表；app 沒通過 `threads_keyword_search` 審核時，Meta 只會搜到自己的貼文）。`analytics/meta_insights.py` 用官方 API 抓自己 IG Reels 和 Threads 的成效，`style_compare.py` 可以只比同平台、排除太新的貼文、算分享率、列出「是自己中位數的幾倍」。`josh-video-router/scripts/copy_lint.py` 在交給事實編輯前檢查 ig_caption／threads／x_post（破折號、「」、簡體字、中國用語、隱形字元、Threads 500 字與 5 個連結、IG hashtag、X 280 加權字數與正文不放連結）。平台限制和來源整理在 `references/meta-platforms.md`，參考過的 GitHub repo 在 `references/github-ig-threads-survey.md`。一律只用官方 API、唯讀，不用登入中的瀏覽器或非官方套件自動操作。
+- **配音前估長度、合併題材**：`josh-video-router/scripts/script_timing.py` 在錄配音前估算 script.txt 每句大約念幾秒，標出開頭第一句停頓前超過 3 秒、單句超過 9 秒、總長超過 3 分鐘；有舊片的 `timing.json` 時可用 `--calibrate` 校正成你的實際語速（沒校正前只是估計值）。`x-scout/scripts/merge_hits.py` 把 x-scout 和 threads-scout 的結果合併成一份題材清單，同一則新聞（同網址、連到同一頁、或文字高度相近）只留一筆，兩個平台都有人談的排最前面；英文和中文貼文只有連到同一頁時才會被合併。
 - **成效標記與測試**：`analytics/queue_to_tags.py` 讀 `publish-queue.md`（要有草稿資料夾名、發文日期、各平台貼文連結），自動產生 `style_tags.csv` 的標記列；IG／Threads 的貼文 ID 從 meta_insights 的 CSV 對回來，skill／風格從同一支影片已有的標記或 `handoff.md` 的 `skill:`／`style:` 行帶入，找不到的列進 pending 讓數據復盤師補，不會亂猜。`tests/` 是離線測試（假資料、不用 token），每個 PR 會在 Ubuntu 和 Windows 自動跑。
 - **第三方 skill**：都不在本 repo 內，各自保留原本的授權，清單見上方英文表格。
 - **使用注意**：發文前要本人確認；素材授權逐支確認；不要把聲音檔上傳到別的雲端，沒有本人同意不要複製別人的聲音。
