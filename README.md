@@ -58,6 +58,14 @@ josh-video-skills/
 │   ├── SKILL.md
 │   ├── scripts/threads_scout.py
 │   └── examples/
+├── muse-video-prompt/       # Muse Video generated segments: six-part prompts, real-person recipe, reference-video replication
+│   ├── SKILL.md
+│   ├── references/example-prompt.md
+│   └── scripts/extract_frames.py   # frame extraction for verification (local ffprobe/ffmpeg only)
+├── promo-video-production/  # Promo / explainer / family videos: emotion-first design, narration, subtitles, editing
+│   └── SKILL.md
+├── motion-design/           # Disney 12 principles for title cards, transitions, subtitle bounce (fast-pacing defaults)
+│   └── SKILL.md
 ├── analytics/               # Median metrics per skill / style for X, Instagram, Threads
 │   ├── README.md
 │   ├── style_compare.py     # --platform, --min-age-hours, --rate, --outliers
@@ -88,6 +96,9 @@ Agent workflow (preflight, human gates, costs, failures, done, handoff): see [AG
 | openmontage-house | OpenMontage pipelines run under the house rules | Long-to-short, podcasts, dubbing, screen tutorials, narration-free montage, archival footage |
 | x-scout | Topic proposals from recent X posts (read-only) | Looking for something to make |
 | threads-scout | Topic proposals from public Threads posts (read-only, official API) | Looking for Traditional Chinese topics |
+| muse-video-prompt | Muse Video generated live-action-style segments from six-part prompts | A generated segment is needed: app promo, family-video animation, replicating a reference clip's format |
+| promo-video-production | Narrated promo / explainer / family videos, emotion curve designed before editing | Making a promo, explainer, or family/event video from footage, photos, and generated segments |
+| motion-design | Easing and timing rules for title cards, transitions, subtitle bounce | Building or reviewing the motion segments of a promo/family video |
 | analytics | Median metrics per skill / style for X, Instagram, Threads; own IG / Threads insights pull | Reviewing what worked after publishing |
 | opus-5-5-prompts | A style reference list (links only) | Picking a visual style for a code-rendered video |
 
@@ -101,7 +112,7 @@ The skill × topics × agents matrix, the opus-5-5-prompts style picks, and the 
    ```bash
    git clone https://github.com/bounce12340/josh-video-skills.git
    cd josh-video-skills
-   for s in josh-video-router interview-reel stock-footage-reel screen-record diagram-design lemo-opuscar-house openmontage-house x-scout threads-scout; do
+   for s in josh-video-router interview-reel stock-footage-reel screen-record diagram-design lemo-opuscar-house openmontage-house x-scout threads-scout muse-video-prompt promo-video-production motion-design; do
      cp -r "$s" ~/.claude/skills/
    done
    ```
